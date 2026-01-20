@@ -28,6 +28,16 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
 
+    @GetMapping("/getProductsByName")
+    public ResponseEntity<List<Product>> getAllProductsByName(
+            @RequestParam(value = "productName", required = false) String productName
+    ) {
+        log.info("GET /api/products - Request received to fetch products by productName");
+            List<Product> products = productService.getAllProductsByName(productName);
+        log.info("GET /api/products - Returning {} products", products.size());
+        return ResponseEntity.ok(products);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Product> getProductById(@PathVariable Long id) {
         log.info("GET /api/products/{} - Request received to fetch product", id);

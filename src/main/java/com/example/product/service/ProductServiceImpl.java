@@ -35,6 +35,20 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public List<Product> getAllProductsByName(String productName) {
+        log.info("Fetching all products");
+        try {
+            List<Product> products = productRepository.findByNameContainingIgnoreCase(productName);
+            log.info("Successfully fetched {} products", products.size());
+            return products;
+        } catch (Exception e) {
+            log.error("Error fetching products: ", e);
+            throw new RuntimeException("Failed to fetch products", e);
+        }
+    }
+
+    @Override
     public Product createProduct(ProductRequest productRequest) {
         log.info("Creating new product with name: {}", productRequest.getName());
         try {
